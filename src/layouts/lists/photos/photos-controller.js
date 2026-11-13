@@ -7,7 +7,6 @@ import listManager from "../../../js/list-manager"
 import {
   copyToClipboard,
   escapeHTML,
-  getLocale,
   getPrettyURLValues,
   isElementInViewport,
   lang,
@@ -75,7 +74,7 @@ export default class extends Controller {
         }
       } else {
         // some issue here -- redirect to the lists page
-        window.history.pushState(null, lang("lists"), `/${getLocale()}/lists/`)
+        window.history.pushState(null, lang("lists"), "/lists/")
         trigger("popstate", null, window)
       }
     }
@@ -290,13 +289,13 @@ export default class extends Controller {
 
   jumpToPhotos(e) {
     if (e) e.preventDefault()
-    window.location = `/${getLocale()}/photos/`
+    window.location = "/photos/"
   }
 
   backToLists(e) {
     if (e) e.preventDefault()
 
-    window.history.pushState(null, `Fortepan — ${lang("lists")}`, `/${getLocale()}/lists/`)
+    window.history.pushState(null, `Fortepan — ${lang("lists")}`, "/lists/")
     trigger("popstate", null, window)
   }
 
@@ -348,6 +347,6 @@ export default class extends Controller {
   shareLink(e) {
     e.preventDefault()
 
-    copyToClipboard(`${window.location.origin}/${getLocale()}/lists/${this.listData.id}`, "link")
+    copyToClipboard(`${window.location.origin}/lists/${this.listData.id}`, "link")
   }
 }

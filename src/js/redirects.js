@@ -31,5 +31,5 @@ if (
     newParams[newKey] = urlParams[key]
   })
   const q = new URLSearchParams(newParams).toString()
-  window.location.href = `/hu/photos/?${q}`
+  window.location.href = `/photos/?${q}`
 }

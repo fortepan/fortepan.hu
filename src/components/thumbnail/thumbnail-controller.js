@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 import config from "../../data/siteConfig"
-import { trigger, lang, isElementInViewport, getLocale, getImgAltText, photoRes, yrStr } from "../../js/utils"
+import { trigger, lang, isElementInViewport, getImgAltText, photoRes, yrStr } from "../../js/utils"
 import photoManager from "../../js/photo-manager"
 import listManager from "../../js/list-manager"
 import { appState } from "../../js/app"
@@ -96,8 +96,8 @@ export default class extends Controller {
 
     this.linkTarget.href =
       this.role === "lists"
-        ? `/${getLocale()}/lists/${listManager.getSelectedListId()}/photos/${this.element.photoId}`
-        : `/${getLocale()}/photos/?id=${this.element.photoId}`
+        ? `/lists/${listManager.getSelectedListId()}/photos/${this.element.photoId}`
+        : `/photos/?id=${this.element.photoId}`
 
     const locationArray = [yrStr(data.year), data.city, data.place]
     if (!data.city && !data.place && data.country) locationArray.push(data.country)

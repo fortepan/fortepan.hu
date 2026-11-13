@@ -1,4 +1,4 @@
-import { getLocale, trigger, slugify } from "./utils"
+import { trigger, slugify } from "./utils"
 import listsAPI from "../api/lists"
 import searchAPI from "../api/search"
 
@@ -16,7 +16,7 @@ const loadListData = async () => {
         name: item.name,
         description: item.description,
         uuid: item.id,
-        url: `/${getLocale()}/lists/${item.id}`,
+        url: `/lists/${item.id}`,
         photos: [],
         private: !item.public,
       }
@@ -323,7 +323,7 @@ const mapPublicListsData = resp => {
       item.id = h.tid.toString()
       item.name = h.name.toString()
       item.description = h.description.toString()
-      item.url = `/${getLocale()}/lists/${item.id}`
+      item.url = `/lists/${item.id}`
       item.photos = []
       item.private = false
       item.username = h.user_name || undefined

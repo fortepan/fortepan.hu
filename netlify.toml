@@ -24,32 +24,33 @@
   force = true
 
 [[redirects]]
-  from = "/photos/*"
-  to = "https://fortepan.download/_photo/:splat"
+  from = "/lists"
+  to = "/lists/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/:lang/lists"
-  to = "/:lang/lists/"
+  from = "/lists/*"
+  to = "/lists/"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/:lang/lists/*"
-  to = "/:lang/lists/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/hu/"
+  from = "/hu"
   to = "/"
-  status = 200
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/hu/user/*"
   to = "/"
-  status = 200
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hu/*"
+  to = "/:splat"
+  status = 301
   force = true
 
 [[redirects]]

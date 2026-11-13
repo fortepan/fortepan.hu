@@ -3,7 +3,6 @@ const fs = require("fs")
 
 const KEYS = {
   HU: ["orszag_name", "varos_name", "helyszin_name", "adomanyozo_name", "szerzo_name", "cimke_name"],
-  EN: ["orszag_en", "varos_en", "helyszin_en", "adomanyozo_name", "szerzo_en", "cimke_en"],
 }
 
 const client = new Client({

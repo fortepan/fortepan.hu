@@ -20,6 +20,10 @@ export default class extends Controller {
       "announcementcontent",
       "buttons",
       "imports",
+      "importsPagination",
+      "importsPrevious",
+      "importsPage",
+      "importsNext",
     ]
   }
 
@@ -31,43 +35,74 @@ export default class extends Controller {
 
   getImports() {
     searchAPI.getImports().then(imports => {
-      if (!imports) return
+      if (!Array.isArray(imports)) return
 
-      imports.forEach(album => {
-        const listItem = document.createElement("li")
-        listItem.classList.add("list-item")
-
-        const cover = document.createElement("div")
-        cover.classList.add("list-item__cover")
-
-        const imageHolder = document.createElement("div")
-        imageHolder.classList.add("lazy-image", "list-item__photo")
-
-        const image = document.createElement("img")
-        image.src = photoRes(480, album.cover_image.photo)
-        imageHolder.appendChild(image)
-        cover.appendChild(imageHolder)
-        listItem.appendChild(cover)
-
-        const meta = document.createElement("div")
-        meta.classList.add("list-item__meta")
-
-        const date = document.createElement("p")
-        date.classList.add("text-secondary", "text-small")
-        date.textContent = album.date
-        meta.appendChild(date)
-
-        const title = document.createElement("h5")
-        const titleLink = document.createElement("a")
-        titleLink.href = `/${getLocale()}/photos/?album=${album.name}`
-        titleLink.textContent = album.name
-        title.appendChild(titleLink)
-        meta.appendChild(title)
-        listItem.appendChild(meta)
-
-        this.importsTarget.prepend(listItem)
-      })
+      this.imports = imports.slice().reverse()
+      this.importsPerPage = 12
+      this.importsPage = 0
+      this.renderImports()
     })
+  }
+
+  renderImports() {
+    const pageCount = Math.ceil(this.imports.length / this.importsPerPage)
+    const start = this.importsPage * this.importsPerPage
+    const albums = this.imports.slice(start, start + this.importsPerPage)
+    this.importsTarget.textContent = ""
+
+    albums.forEach(album => {
+      const listItem = document.createElement("li")
+      listItem.classList.add("list-item")
+
+      const cover = document.createElement("div")
+      cover.classList.add("list-item__cover")
+
+      const imageHolder = document.createElement("div")
+      imageHolder.classList.add("lazy-image", "list-item__photo")
+
+      const image = document.createElement("img")
+      image.src = photoRes(480, album.cover_image.photo)
+      imageHolder.appendChild(image)
+      cover.appendChild(imageHolder)
+      listItem.appendChild(cover)
+
+      const meta = document.createElement("div")
+      meta.classList.add("list-item__meta")
+
+      const date = document.createElement("p")
+      date.classList.add("text-secondary", "text-small")
+      date.textContent = album.date
+      meta.appendChild(date)
+
+      const title = document.createElement("h5")
+      const titleLink = document.createElement("a")
+      titleLink.href = `/photos/?album=${encodeURIComponent(album.name)}`
+      titleLink.textContent = album.name
+      title.appendChild(titleLink)
+      meta.appendChild(title)
+      listItem.appendChild(meta)
+
+      this.importsTarget.appendChild(listItem)
+    })
+
+    this.importsPaginationTarget.hidden = pageCount <= 1
+    this.importsPreviousTarget.disabled = this.importsPage === 0
+    this.importsNextTarget.disabled = this.importsPage >= pageCount - 1
+    this.importsPageTarget.textContent = `${this.importsPage + 1} / ${pageCount}`
+  }
+
+  previousImports() {
+    if (this.importsPage > 0) {
+      this.importsPage -= 1
+      this.renderImports()
+    }
+  }
+
+  nextImports() {
+    if ((this.importsPage + 1) * this.importsPerPage < this.imports.length) {
+      this.importsPage += 1
+      this.renderImports()
+    }
   }
 
   renderContent() {
@@ -186,10 +221,10 @@ export default class extends Controller {
       if (e.type === "timeline:yearSelected") {
         // set some timeout so the seek animation on the timeline can finish first
         this.timelineTimout = setTimeout(() => {
-          window.location = `/${getLocale()}/photos/?year=${e.detail.year}`
+          window.location = `/photos/?year=${e.detail.year}`
         }, 500)
       } else {
-        window.location = `/${getLocale()}/photos/?year=${e.detail.year}`
+        window.location = `/photos/?year=${e.detail.year}`
       }
     }
   }

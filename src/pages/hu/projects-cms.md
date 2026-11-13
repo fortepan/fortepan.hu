@@ -1,7 +1,7 @@
 ---
 layout: projects/projects.liquid
 title: Projektek
-permalink: /hu/projects/
+permalink: /projects/
 hide_search: true
 projects:
   - title: Fortepan Method - Making Europe’s private visual history freely accessible

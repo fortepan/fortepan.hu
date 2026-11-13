@@ -1,5 +1,5 @@
 ---
 layout: photos/photos.liquid
 title: Fotók
-permalink: /hu/photos/
+permalink: /photos/
 ---

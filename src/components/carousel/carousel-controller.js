@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 import config from "../../data/siteConfig"
-import { trigger, lang, isTouchDevice, getImgAltText, getLocale, photoRes } from "../../js/utils"
+import { trigger, lang, isTouchDevice, getImgAltText, photoRes } from "../../js/utils"
 import { setAppState, removeAppState, appState } from "../../js/app"
 import photoManager from "../../js/photo-manager"
 import listManager from "../../js/list-manager"
@@ -153,13 +153,13 @@ export default class extends Controller {
   setPagers() {
     this.pagerPrevTarget.href =
       this.role === "lists"
-        ? `/${getLocale()}/lists/${listManager.getSelectedListId()}/photos/${this.prevPhotoId}`
-        : `/${getLocale()}/photos/?id=${this.prevPhotoId}`
+        ? `/lists/${listManager.getSelectedListId()}/photos/${this.prevPhotoId}`
+        : `/photos/?id=${this.prevPhotoId}`
 
     this.pagerNextTarget.href =
       this.role === "lists"
-        ? `/${getLocale()}/lists/${listManager.getSelectedListId()}/photos/${this.nextPhotoId}`
-        : `/${getLocale()}/photos/?id=${this.nextPhotoId}`
+        ? `/lists/${listManager.getSelectedListId()}/photos/${this.nextPhotoId}`
+        : `/photos/?id=${this.nextPhotoId}`
 
     const total =
       this.role === "lists" ? listManager.getSelectedList().photos.length : photoManager.getTotalPhotoCountInContext()

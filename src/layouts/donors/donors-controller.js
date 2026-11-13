@@ -1,6 +1,5 @@
 import { Controller } from "stimulus"
 
-import { getLocale } from "../../js/utils"
 import searchAPI from "../../api/search"
 
 const ALPHABET = [
@@ -78,7 +77,7 @@ export default class extends Controller {
         // create link node
         const itemNode = document.createElement("a")
         itemNode.innerHTML = `<span class="donors__donor__name">${itemData.key}</span><span class="donors__donor__doc-count">(${itemData.doc_count})</span>`
-        itemNode.href = `/${getLocale()}/photos/?donor=${encodeURIComponent(itemData.key)}`
+        itemNode.href = `/photos/?donor=${encodeURIComponent(itemData.key)}`
         itemNode.className = "donors__donor"
 
         // find group id

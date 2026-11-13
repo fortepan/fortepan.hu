@@ -28,7 +28,7 @@ layout: base/base.liquid
     <div class="home__search-wrapper">
       {% include search/search.liquid class: "home__search__input" type: "large" %}
       <div class="home__search__total h3" data-landing-target="total">
-        <a href="/{{ locale }}/photos/">
+        <a href="/photos/">
           <span data-landing-target="totalVal"></span>
           <span data-landing-target="extraText"></span>
         </a>
@@ -46,7 +46,7 @@ layout: base/base.liquid
             d="M2,6 L6,10 L10,6 M6,-2 L6,9"
             transform="rotate(-90 7 4)" />
             <br>
-          <a href="/{{ locale }}"><span data-landing-target="homeText"></span></a>
+          <a href="/"><span data-landing-target="homeText"></span></a>
         </svg>
       </div>
     </div>
@@ -55,6 +55,19 @@ layout: base/base.liquid
 
     <div class="home__usp home__usp--collections">
       <ul class="home__usp__list" data-landing-target="imports"></ul>
+      <nav class="home__usp__pagination" data-landing-target="importsPagination" aria-label="Album pages" hidden>
+        <button
+          class="button button--secondary button--medium"
+          type="button"
+          data-landing-target="importsPrevious"
+          data-action="click->landing#previousImports">{{ lang[locale].prev }}</button>
+        <span data-landing-target="importsPage" aria-live="polite"></span>
+        <button
+          class="button button--secondary button--medium"
+          type="button"
+          data-landing-target="importsNext"
+          data-action="click->landing#nextImports">{{ lang[locale].next }}</button>
+      </nav>
     </div>
 
     <div class="home__intro">

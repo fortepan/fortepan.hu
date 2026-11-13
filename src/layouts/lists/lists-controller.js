@@ -4,7 +4,6 @@ import {
   lang,
   escapeHTML,
   trigger,
-  getLocale,
   isElementInViewport,
   getPrettyURLValues,
   setPageMeta,
@@ -40,7 +39,7 @@ export default class extends Controller {
     this.hide()
 
     // check for a list id in the url
-    const listId = getPrettyURLValues(window.location.pathname.split(`/${getLocale()}/lists/`).join("/"))[0] || null
+    const listId = getPrettyURLValues(window.location.pathname.split("/lists/").join("/"))[0] || null
 
     if (appState("auth-signed-in")) {
       // the user is logged in
@@ -405,7 +404,7 @@ export default class extends Controller {
 
   jumpToPhotos(e) {
     if (e) e.preventDefault()
-    window.location = `/${getLocale()}/photos/`
+    window.location = "/photos/"
   }
 
   shareLink(e) {
@@ -414,6 +413,6 @@ export default class extends Controller {
     const listItem = this.listItemTargets.find(item => item.contains(e.currentTarget))
     const id = listItem ? listItem.listId : 0
 
-    copyToClipboard(`${window.location.origin}/${getLocale()}/lists/${id}`, "link")
+    copyToClipboard(`${window.location.origin}/lists/${id}`, "link")
   }
 }

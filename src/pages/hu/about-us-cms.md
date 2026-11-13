@@ -1,7 +1,7 @@
 ---
 layout: article/article.liquid
 title: Rólunk
-permalink: "/hu/about-us/"
+permalink: "/about-us/"
 hide_search: true
 
 ---

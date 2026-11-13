@@ -1,14 +1,14 @@
 ---
 layout: landing/landing.liquid
-permalink: "/hu/"
+permalink: "/"
 locale: hu
   # actions:
   # - label: 90 fontos kép
   #   style: primary
-  #   url: https://fortepan.hu/hu/photos/?latest&tag=best%20of
+  #   url: /photos/?latest&tag=best%20of
   # - label: a teljes sorozat
   #   style: primary
-  #   url: https://fortepan.hu/hu/photos/?latest
+  #   url: /photos/?latest
 
 ---
 A honlap 2010-ben indult ötezer, jórészt lomtalanításokon talált fotóval. Azóta többszáz család, amatőr és hivatásos fotós, illetve közgyűjtemény bővítette a Fortepant. A honlapon megjelenő képeket a szerkesztőség válogatja ki.

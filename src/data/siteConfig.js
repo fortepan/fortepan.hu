@@ -18,11 +18,5 @@ module.exports = {
   LOCALES: [
     { code: "hu", text: "Magyar" }
   ],
-  // LOCALES: {
-  //   en: "English",
-  //   hu: "Magyar",
-  //   it: "Italian",
-  //   pl: "Polska",
-  // },
   AGE_RESTRICTION_TAG: "18+",
 }

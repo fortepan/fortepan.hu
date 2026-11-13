@@ -1,7 +1,7 @@
 ---
 layout: article/article.liquid
 title: Adatvédelem
-permalink: "/hu/privacy/"
+permalink: "/privacy/"
 hide_search: true
 
 ---

@@ -1,6 +1,6 @@
 ---
 layout: static/static.liquid
 title: Title
-permalink: /hu/static/
+permalink: /static/
 locale: hu
 ---

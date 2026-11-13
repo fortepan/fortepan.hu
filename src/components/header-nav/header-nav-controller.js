@@ -157,17 +157,6 @@ export default class extends Controller {
     })
   }
 
-  // switch language
-  switchLocale(e) {
-    e.preventDefault()
-    const l = e.currentTarget.dataset.lang
-    if (l !== "en") {
-      document.location.href = `/${l}`
-    } else {
-      document.location.href = `/`
-    }
-  }
-
   // show badge on the notification icon when there's a new notification
   showNotificationIconBadge() {
     const lastSeen = localStorage.getItem("notificationsLastSeen")

@@ -1,6 +1,6 @@
 import { Controller } from "stimulus"
 
-import { trigger, getLocale } from "../../js/utils"
+import { trigger } from "../../js/utils"
 
 export default class extends Controller {
   static get targets() {
@@ -17,7 +17,7 @@ export default class extends Controller {
     const q = `?q=${this.inputTarget.selectizeControl.value.join(", ")}`
 
     if (window.location.pathname.indexOf("/photos") === -1) {
-      window.location = `/${getLocale()}/photos/${q}`
+      window.location = `/photos/${q}`
     } else {
       trigger("photos:historyPushState", {
         url: q,

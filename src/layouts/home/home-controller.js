@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 import searchAPI from "../../api/search"
-import { getLocale, numberWithCommas } from "../../js/utils"
+import { numberWithCommas } from "../../js/utils"
 import config from "../../data/siteConfig"
 import photoManager from "../../js/photo-manager"
 
@@ -72,10 +72,10 @@ export default class extends Controller {
       if (e.type === "timeline:yearSelected") {
         // set some timeout so the seek animation on the timeline can finish first
         this.timelineTimout = setTimeout(() => {
-          window.location = `/${getLocale()}/photos/?year=${e.detail.year}`
+          window.location = `/photos/?year=${e.detail.year}`
         }, 500)
       } else {
-        window.location = `/${getLocale()}/photos/?year=${e.detail.year}`
+        window.location = `/photos/?year=${e.detail.year}`
       }
     }
   }
