@@ -124,7 +124,6 @@ module.exports = {
     tags_signin_alert: "Új kulcsszó hozzáadásához kérjük, hogy előbb lépjen be.",
     tags_save_success: "A javasolt kulcsszavakat adminisztrátorunk rövidesen ellenőrzi.",
     tags_save_error: "A mentés közben hiba történt, kérjük próbálja meg később.",
-    timeline: "Idővonal",
     user_profile: "Felhasználói profil",
     user_signin_error: "A belépés nem sikerült.\nKérjük ellenőrizze adatait és próbálja meg újra.",
     user_signin_success: "Sikeres belépés.",

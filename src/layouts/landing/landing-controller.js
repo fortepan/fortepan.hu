@@ -2,7 +2,6 @@ import { Controller } from "stimulus"
 
 import searchAPI from "../../api/search"
 import { getLocale, numberWithCommas, setPageMeta, photoRes, getOrg } from "../../js/utils"
-import photoManager from "../../js/photo-manager"
 
 export default class extends Controller {
   static get targets() {
@@ -147,24 +146,6 @@ export default class extends Controller {
     // TODO: generate also a 2560 preview and a 1600 preview in the backend
 
 
-    this.initTimeline(photo.id)
-  }
-
-  async initTimeline(id) {
-    // get default and seatch query params
-    const params = {
-      id,
-      from: 0, // needs to pass this to get years parameter back
-      size: 10,
-    }
-
-    // request loading photos through the photoManager module
-    // to get the functionalities the timeline requires
-    await photoManager.loadPhotoData(params)
-    // select the photo by the id to get the right date displayed on the timeline
-    photoManager.selectPhotoById(id, false)
-
-    this.element.querySelector(".photos-timeline").classList.add("is-visible")
   }
 
   /**
@@ -212,20 +193,5 @@ export default class extends Controller {
 
       this.totalTarget.classList.add("is-visible")
     })
-  }
-
-  onYearSelected(e) {
-    if (e && e.detail && e.detail.year) {
-      clearTimeout(this.timelineTimout)
-
-      if (e.type === "timeline:yearSelected") {
-        // set some timeout so the seek animation on the timeline can finish first
-        this.timelineTimout = setTimeout(() => {
-          window.location = `/photos/?year=${e.detail.year}`
-        }, 500)
-      } else {
-        window.location = `/photos/?year=${e.detail.year}`
-      }
-    }
   }
 }

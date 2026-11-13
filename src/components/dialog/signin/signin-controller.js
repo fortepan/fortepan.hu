@@ -52,7 +52,6 @@ export default class extends Controller {
     trigger("dialogSignin:hide")
 
     // show snackbar message
-    trigger("headerNav:refreshProfile")
     trigger("snackbar:show", { message: lang("user_signin_success"), status: "success", autoHide: true })
   }
 

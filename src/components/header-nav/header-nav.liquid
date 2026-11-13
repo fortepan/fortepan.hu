@@ -1,7 +1,6 @@
 <div class="header-nav {{ header_class }}"
      data-controller="header-nav"
-     data-action="click@document->header-nav#hidePopups resize@window->header-nav#hidePopups
-     headerNav:refreshProfile@document->header-nav#checkIfUserIsSignedIn"
+     data-action="click@document->header-nav#hidePopups resize@window->header-nav#hidePopups"
 >
   <div class="header-nav__logo">
     <a href="/" class="header-nav__logo__link">
@@ -48,40 +47,12 @@
       </a>
       -->
 
-      <div class="header-nav__profile-icon">
-        <a href="#" class="button-circular is-hidden-when-signed-in"
-            data-popup="profile"
-            data-action="click->header-nav#togglePopup">
-          {% inlineSVG src:"src/static/images/icons/24/icon-profile.svg" class:"button-circular__icon" %}
-          <div class="button-circular__label">{{ lang[locale].profile }}</div>
-        </a>
-        <a href="#" class="button-circular is-visible-when-signed-in"
-            data-popup="profile"
-            data-action="click->header-nav#togglePopup">
-          {% inlineSVG src:"src/static/images/icons/24/icon-profile-signed-in.svg" class:"button-circular__icon" %}
-          <div class="button-circular__label">{{ lang[locale].profile }}</div>
-        </a>
-
-      </div>
     </div>
   </div>
 
   <div class="header-nav__popup" data-header-nav-target="popup menu">
     <a class="header-nav__link" href="{{siteConfig.SITE}}/static/?content=privacy-policy">{{ lang[locale].privacy_policy }}</a>
-  </div>
-
-  <div class="header-nav__popup" data-header-nav-target="popup profile">
-    <a href="#" class="header-nav__link header-nav__link--top is-hidden-when-signed-in" data-action="header-nav#showSigninDialog">{{ lang[locale].signin }}</a>
-    <a href="#" class="header-nav__link header-nav__link--top header-nav__link--separator-after is-hidden-when-signed-in" data-action="header-nav#showSignupDialog">{{ lang[locale].signup }}</a>
     <a href="/lists/" class="header-nav__link header-nav__link--top header-nav__link--separator-after" id="HeaderLists">{{ lang[locale].lists }}</a>
-    {% comment %}
-    TODO: Currently this part is not working due to a CORS error
-    <a href="#" class="header-nav__link header-nav__link--top is-visible-when-signed-in">
-      <span data-header-nav-target="profileName"></span>
-      <span class="header-nav__link__small" data-header-nav-target="profileEmail"></span>
-    </a>
-    {% endcomment %}
-    <a href="#" class="header-nav__link header-nav__link--top header-nav__link--separator-after is-visible-when-signed-in" data-action="click->header-nav#signOut">{{ lang[locale].signout }}</a>
     <h6>{{ lang[locale].settings }}</h6>
     <a href="#" class="header-nav__link header-nav__link--top" data-controller="theme" data-action="click->header-nav#toggleTheme theme:toggleTheme@document->theme#toggleTheme">
       {{ lang[locale].darkmode }}
@@ -115,7 +86,4 @@
     </ul>
   </div>-->
 
-  {% if hasTimeline %}
-  {% include timeline/timeline.liquid %}
-  {% endif %}
 </div>

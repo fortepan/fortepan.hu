@@ -13,11 +13,9 @@ layout: base/base.liquid
                   photosCarousel:hide@document->photos#onCarouselClosed
                   photoManager:nextSelected@document->photos#selectThumbnail
                   photoManager:prevSelected@document->photos#selectThumbnail
-                  photoManager:load@document->photos#onPhotoDataLoaded
-                  photoManager:cacheCleared@document->photos#onPhotoCacheCleared
-                  photoManager:photoSelected@document->photos#selectThumbnail
-                  timeline:yearSelected@document->photos#onYearSelected
-                  thumbnail:loaded@document->photos#loadThumbnails"
+                   photoManager:load@document->photos#onPhotoDataLoaded
+                   photoManager:photoSelected@document->photos#selectThumbnail
+                   thumbnail:loaded@document->photos#loadThumbnails"
 >
   {% include ./title/title %}
   <div class="photos__grid" data-photos-target="grid"></div>
@@ -26,7 +24,7 @@ layout: base/base.liquid
 {% include thumbnail/thumbnail-template.liquid %}
 {% include age-restriction/age-restriction-template.liquid %}
 {% include carousel/carousel.liquid %}
-{% include header-nav/header-nav.liquid hasTimeline:true %}
+{% include header-nav/header-nav.liquid %}
 {% include dialog/lists/lists.liquid %}
 {% include dialog/download/download.liquid %}
 {% include dialog/share/share.liquid %}

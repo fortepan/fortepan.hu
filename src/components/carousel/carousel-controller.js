@@ -244,17 +244,6 @@ export default class extends Controller {
     trigger("photos:selectThumbnail", { index })
   }
 
-  // event listener for timeline:yearSelected
-  onYearSelected(e) {
-    if (this.element.classList.contains("is-visible") && e && e.detail && e.detail.year) {
-      // select the first photo of a given year (or load them if neccessary)
-      photoManager.getFirstPhotoOfYear(e.detail.year).then(() => {
-        this.showPhoto(null, photoManager.getSelectedPhotoId())
-        trigger("photos:selectThumbnail", { index: photoManager.getSelectedPhotoIndex() })
-      })
-    }
-  }
-
   hideAllPhotos() {
     this.photoTargets.forEach(photo => {
       photo.classList.remove("is-active")

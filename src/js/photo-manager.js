@@ -56,7 +56,7 @@ const loadPhotoData = async (params, silent, lockContext) => {
   // storing the aggregated years (photo count per all year in search range) in the results
   // -- only once per search context
   if (!photoData.result.years || !photoData.result.total || (!lockContext && resp.years)) {
-    // load the total aggregated years if id or year is present (in wich case there's only one year loaded)
+    // load the total aggregated years if id or year is present (in which case there's only one year loaded)
     if (!resp.years || resp.years.length <= 1) {
       const contextParams = {}
       Object.assign(contextParams, params)
@@ -385,139 +385,6 @@ const getPrevPhotoId = async () => {
   return null
 }
 
-const getYearsInContext = () => {
-  if (photoData.result && photoData.result.years) {
-    return photoData.result.years
-  }
-  return []
-}
-
-const getFirstYearInContext = () => {
-  if (photoData.result && photoData.result.years && photoData.result.years.length > 0) {
-    return {
-      year: photoData.result.years[0].year,
-      count: photoData.result.years[0].count,
-    }
-  }
-  return { year: 0, count: 0 }
-}
-
-const getLastYearInContext = () => {
-  if (photoData.result && photoData.result.years && photoData.result.years.length > 0) {
-    return {
-      year: photoData.result.years[photoData.result.years.length - 1].year,
-      count: photoData.result.years[photoData.result.years.length - 1].count,
-    }
-  }
-  return { year: 0, count: 0 }
-}
-
-const clearPhotoCache = () => {
-  if (photoData && photoData.result) {
-    // if the year of the search has changed flush the cached search results
-    delete photoData.result.items
-
-    const params = {}
-    Object.assign(params, photoData.context)
-
-    trigger("photoManager:cacheCleared", { context: params })
-  }
-}
-
-const hasPhotoDataOfYear = (y, matchAll = false) => {
-  if (
-    photoData.result &&
-    photoData.result.items &&
-    photoData.result.items.length &&
-    photoData.result.items.find(item => parseInt(item.year, 10) === parseInt(y, 10)) &&
-    // strict check: should we have all of the year's data?
-    (!matchAll ||
-      (matchAll &&
-        photoData.result.items.filter(item => parseInt(item.year, 10) === parseInt(y, 10)).length ===
-          photoData.result.years.find(item => parseInt(item.year, 10) === parseInt(y, 10)).count))
-  ) {
-    return true
-  }
-  return false
-}
-
-const getFirstPhotoOfYear = async (y, selectAfterLoad = true) => {
-  if (hasPhotoDataOfYear(y)) {
-    // check if we have the photo data loaded for the given year
-    const data = photoData.result.items.find(item => parseInt(item.year, 10) === parseInt(y, 10))
-
-    // if we have the photo data
-    selectPhotoById(data.mid)
-
-    // dispatching a new event when the next photo is selected
-    trigger("photoManager:firstInYearSelected", {
-      id: getSelectedPhotoId(),
-      data: getSelectedPhotoData(),
-      index: getSelectedPhotoIndex(),
-    })
-
-    return true
-  }
-
-  // if no photo data loaded for the given year
-  // load the photo data for the year
-  // first, clear the loaded photo data cache (with keeping the current search context)
-  clearPhotoCache()
-
-  /*
-    1. load the first image of the given year...
-  */
-  const params = {
-    from: 0,
-    year: y,
-  }
-  Object.assign(params, photoData.context)
-
-  // remove the id if it was present
-  if (params.id > 0) delete params.id
-  // delete the search after param if it was copied over from the default context
-  if (params.search_after) delete params.search_after
-
-  params.size = config.THUMBNAILS_QUERY_LIMIT
-
-  // lock the previous context, so this search won't overwrite it
-  // (we just need the first picture of a given year in the same search context)
-  const silent = true
-  const lockContext = true
-
-  // load the photos in silent mode (no event dispatched)
-  let resp = await loadPhotoData(params, silent, lockContext)
-  let latestItems = [].concat(resp.items)
-
-  /*
-    2. then, based on the first image data load the rest of the set according to the default query limit
-  */
-  if (latestItems.length !== -1 && latestItems.length < config.THUMBNAILS_QUERY_LIMIT) {
-    delete params.from
-    delete params.year
-    params.size = config.THUMBNAILS_QUERY_LIMIT - latestItems.length
-    params.search_after = latestItems[latestItems.length - 1].search_after
-
-    // load the remaining photos in silent mode (no event dispatched)
-    resp = await loadPhotoData(params, silent, lockContext)
-    latestItems = [].concat(latestItems, resp.items)
-  }
-
-  // dispatch an event that new photos have been loaded in the search context
-  trigger("photoManager:load", {
-    items: latestItems,
-    total: photoData.result.total,
-    years: photoData.result.years,
-    reverseOrder: params && params.reverseOrder,
-  })
-
-  if (selectAfterLoad) {
-    await getFirstPhotoOfYear(y, selectAfterLoad)
-  }
-
-  return true
-}
-
 const getTotalPhotoCountInContext = () => {
   return photoData.result.total
 }
@@ -556,14 +423,8 @@ export default {
   selectPrevPhoto,
   getFirstPhotoData,
   getLastPhotoData,
-  getYearsInContext,
-  getFirstYearInContext,
-  getLastYearInContext,
-  hasPhotoDataOfYear,
-  getFirstPhotoOfYear,
   getTotalPhotoCountInContext,
   getLatestSearchContext,
-  clearPhotoCache,
   clearAllData,
   getNextPhotoId,
   getPrevPhotoId,

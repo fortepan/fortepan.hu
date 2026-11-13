@@ -60,15 +60,9 @@ export default class extends Controller {
       this.thumbnailsLoading = true
       const insertBefore = this.element.scrollTop <= 0
 
-      this.loadPhotos(insertBefore).then(() => {
-        // loadPhotos resets the timline, so we need to update the displayed year on it
-        // reset first the year in viewport to force a new calculation
-        delete this.yearInViewPort
-        this.calcYearOfViewport()
-      })
+      this.loadPhotos(insertBefore).then(() => this.loadThumbnails())
     }
 
-    this.calcYearOfViewport()
     this.loadThumbnails()
   }
 
@@ -76,57 +70,6 @@ export default class extends Controller {
     this.element.querySelectorAll(".photos-thumbnail:not(.is-loaded)").forEach(thumbnail => {
       thumbnail.photosThumbnail.loadThumbnailImage()
     })
-  }
-
-  calcYearOfViewport() {
-    if (this.lockYearOnScroll) {
-      delete this.lockYearOnScroll
-      return
-    }
-
-    // don't set the year if the carousel is open and it is controlling the timeline component
-    const carouselElement = document.querySelector(".carousel")
-
-    if (!carouselElement || (carouselElement && !carouselElement.classList.contains("is-visible"))) {
-      let year = -1
-      const thumbnails = this.element.querySelectorAll(".photos-thumbnail")
-      const viewportOffsetTop =
-        document.querySelector(".header-nav").offsetHeight + document.querySelector(".photos-timeline").offsetHeight + 8
-
-      if (!this.yearInViewPort && photoManager.getFirstPhotoData()) {
-        this.yearInViewPort = parseInt(photoManager.getFirstPhotoData().year, 10)
-      }
-
-      if (
-        photoManager.getFirstPhotoDataInContext() &&
-        this.element.scrollTop <= thumbnails[0].offsetTop + viewportOffsetTop &&
-        thumbnails[0].classList.contains("is-loaded", "is-visible")
-      ) {
-        // if we scrolled to the top
-        year = thumbnails[0].year
-      } else if (
-        photoManager.getLastPhotoDataInContext() &&
-        this.element.scrollTop + this.element.offsetHeight >= this.element.scrollHeight - 100 &&
-        thumbnails[thumbnails.length - 1].classList.contains("is-loaded", "is-visible")
-      ) {
-        // if we scrolled to the bottom
-        year = thumbnails[thumbnails.length - 1].year
-      } else {
-        // if we are in-between the top and the bottom
-        thumbnails.forEach(item => {
-          if (item.offsetTop > this.element.scrollTop + viewportOffsetTop && year === -1) {
-            year = item.year
-          }
-        })
-      }
-
-      if (year !== this.yearInViewPort) {
-        this.yearInViewPort = year
-
-        // dispatches a custom event if the year has changed
-        trigger("photos:yearChanged", { year: this.yearInViewPort })
-      }
-    }
   }
 
   loadMorePhotos(e) {
@@ -225,9 +168,6 @@ export default class extends Controller {
     // request loading photos through the photoManager module (silent, no event triggered)
     const respData = await photoManager.loadPhotoData(params, true)
 
-    // init timeline after we have data loaded
-    trigger("timeline:reset")
-
     this.generateThumbnailsFromData(respData, insertBefore)
 
     return respData
@@ -270,13 +210,8 @@ export default class extends Controller {
       photoManager.clearAllData()
     }
 
-    if (e && e.detail && e.detail.jumpToYearAfter) {
-      // if jumpToYearAfter flag is given, dispatch a new year selection event
-      // this is a delayed year selection method
-      trigger("timeline:yearSelected", { year: e.detail.jumpToYearAfter })
-    } else {
-      // load photos then...
-      this.loadPhotos().then(respData => {
+    // load photos then...
+    this.loadPhotos().then(respData => {
         // hook for the special case when the query is a photo id, open the carousel
         if (respData.items.length === 1 && getURLParams().q === respData.items[0].mid.toString()) {
           trigger("photos:historyPushState", { url: `?id=${respData.items[0].mid}`, resetPhotosGrid: true })
@@ -290,13 +225,7 @@ export default class extends Controller {
         } else {
           trigger("photosCarousel:close")
         }
-
-        if (getURLParams().year > 0) {
-          // make sure the timeline gets the memo of the given year
-          trigger("photos:yearChanged", { year: getURLParams().year })
-        }
       })
-    }
 
     // track pageview when page url changes
     // but skip tracking when page loads for the first time as GA triggers a pageview when it gets initialized
@@ -321,29 +250,15 @@ export default class extends Controller {
     }
   }
 
-  scrollToSelectedThumbnail(lockYearOnScroll = false) {
+  scrollToSelectedThumbnail() {
     // scroll to thumbnail if it's not in the viewport
     if (this.selectedThumbnail) {
       if (!isElementInViewport(this.selectedThumbnail.querySelector(".photos-thumbnail__image"))) {
-        const viewportOffsetTop =
-          document.querySelector(".header-nav").offsetHeight +
-          document.querySelector(".photos-timeline").offsetHeight +
-          16
+        const viewportOffsetTop = document.querySelector(".header-nav").offsetHeight + 16
 
         this.element.scrollTop = this.selectedThumbnail.offsetTop - viewportOffsetTop
-
-        if (!lockYearOnScroll) {
-          // reset first the year in viewport to force a new calculation
-          delete this.yearInViewPort
-          this.calcYearOfViewport()
-        }
       }
     }
-  }
-
-  // event listener to photoManager:cacheCleared
-  onPhotoCacheCleared() {
-    this.resetPhotosGrid()
   }
 
   // event listener to photoCarousel:closed
@@ -355,42 +270,4 @@ export default class extends Controller {
     this.onScroll()
   }
 
-  // event listener for timeline:yearSelected
-  onYearSelected(e) {
-    const carouselElement = document.querySelector(".carousel")
-
-    if (
-      (!carouselElement || (carouselElement && !carouselElement.classList.contains("is-visible"))) &&
-      e &&
-      e.detail &&
-      e.detail.year
-    ) {
-      if (this.selectedThumbnail) {
-        this.selectedThumbnail.classList.remove("is-selected")
-        this.selectedThumbnail = null
-      }
-
-      // set a flag if we need to select the next photo in the year
-      // this only applies if we don't need to load a new set but the photo data is already loaded
-      let selectAfterLoad = true
-
-      // show loader based on if we have any data for the given year
-      if (!photoManager.hasPhotoDataOfYear(e.detail.year)) {
-        trigger("loader:show", { id: "loaderBase" })
-
-        // set the select after load flag to false (to load a new set without selection)
-        selectAfterLoad = false
-      }
-
-      photoManager.getFirstPhotoOfYear(e.detail.year, selectAfterLoad).then(() => {
-        if (selectAfterLoad) {
-          // avoid setting the year again when we scroll
-          // (it has been set already, and we should avoid jumping of the timeline slider)
-          this.lockYearOnScroll = true
-
-          this.scrollToSelectedThumbnail(this.lockYearOnScroll)
-        }
-      })
-    }
-  }
 }

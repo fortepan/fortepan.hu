@@ -1,6 +1,5 @@
 import { Controller } from "stimulus"
 import throttle from "lodash/throttle"
-import auth from "../../api/auth"
 import searchAPI from "../../api/search"
 import { trigger } from "../../js/utils"
 import { appState } from "../../js/app"
@@ -10,12 +9,9 @@ export default class extends Controller {
     return [
       "logoImage",
       "notification",
-      "profileName",
-      "profileEmail",
       "popup",
       "menu",
       "notifications",
-      "profile",
       "notificationIcon",
     ]
   }
@@ -23,8 +19,6 @@ export default class extends Controller {
   connect() {
     this.showNotificationIconBadge()
     this.autoHideNavShadowOnScroll()
-
-    this.checkIfUserIsSignedIn()
 
     this.displayDevStatus()
     this.getMenuEntries()
@@ -113,29 +107,10 @@ export default class extends Controller {
       item.addEventListener(
         "scroll",
         throttle(() => {
-          const hasTimeline = document.querySelector(".photos-timeline")
-          this.element.classList.toggle(
-            "has-shadow",
-            item.scrollTop > 0 && (!hasTimeline || item.classList.contains("home"))
-          )
+          this.element.classList.toggle("has-shadow", item.scrollTop > 0)
         }, 100)
       )
     })
-  }
-
-  signOut(e) {
-    e.preventDefault()
-    auth.signout()
-  }
-
-  showSigninDialog(e) {
-    e.preventDefault()
-    trigger("dialogSignin:show")
-  }
-
-  showSignupDialog(e) {
-    e.preventDefault()
-    trigger("dialogSignup:show")
   }
 
   showSearchDialog(e) {
@@ -146,15 +121,6 @@ export default class extends Controller {
   toggleTheme(e) {
     e.preventDefault()
     trigger("theme:toggleTheme")
-  }
-
-  checkIfUserIsSignedIn() {
-    auth.querySignedInUser().then(userData => {
-      if (userData) {
-        this.profileNameTarget.textContent = userData.name
-        this.profileEmailTarget.textContent = userData.mail
-      }
-    })
   }
 
   // show badge on the notification icon when there's a new notification

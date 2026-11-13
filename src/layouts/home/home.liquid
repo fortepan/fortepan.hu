@@ -6,8 +6,7 @@ layout: base/base.liquid
 
 <div
   class="home scrollview"
-  data-controller="home"
-  data-action="timeline:yearSelected@document->home#onYearSelected timeline:stopDrag@document->home#onYearSelected">
+  data-controller="home">
   <section class="home__hero">
     <div class="home__announcement">
       <div class="home__announcement__caption caption">{{ announcement.caption }}</div>
@@ -66,8 +65,6 @@ layout: base/base.liquid
         </svg>
       </div>
     </div>
-
-    {% include timeline/timeline.liquid %}
 
     <div class="home__intro">
       <h3 class="home__intro__headline">{{ description }}</h3>

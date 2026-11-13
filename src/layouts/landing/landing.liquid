@@ -6,8 +6,7 @@ layout: base/base.liquid
 
 <div
   class="home scrollview"
-  data-controller="landing"
-  data-action="timeline:yearSelected@document->landing#onYearSelected timeline:stopDrag@document->landing#onYearSelected">
+  data-controller="landing">
   <section class="home__hero">
     <div class="home__announcement">
       <div class="home__announcement__caption caption" data-landing-target="announcementcaption">{{ Loading }}</div>
@@ -50,8 +49,6 @@ layout: base/base.liquid
         </svg>
       </div>
     </div>
-
-    {% include timeline/timeline.liquid %}
 
     <div class="home__usp home__usp--collections">
       <ul class="home__usp__list" data-landing-target="imports"></ul>

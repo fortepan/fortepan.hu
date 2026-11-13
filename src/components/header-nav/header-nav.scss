@@ -447,45 +447,12 @@ body[data-lang="en"] .header-nav__link.lang-en {
   }
 }
 
-.header-nav__profile-icon {
-  display: flex;
-  position: relative;
-  width: 3rem;
-  height: 3rem;
-  margin-left: 0.25rem;
-
-  .button-circular {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
-    margin-left: 0;
-  }
-}
-
 .button-circular--language {
   text-decoration: none;
 
   & .button-circular__text {
     text-transform: uppercase;
   }
-}
-
-.header-nav .is-visible-when-signed-in {
-  display: none;
-}
-
-.auth-signed-in .header-nav .is-visible-when-signed-in {
-  display: block;
-}
-
-.header-nav .is-hidden-when-signed-in {
-  display: block;
-}
-
-.auth-signed-in .header-nav .is-hidden-when-signed-in {
-  display: none;
 }
 
 .header-nav__notifications {
