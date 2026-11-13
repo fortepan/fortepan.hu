@@ -13,6 +13,8 @@ export default class extends Controller {
     // set main title
     if (typeof q.latest !== "undefined") {
       this.titleTarget.textContent = lang("latest")
+    } else if (q.album) {
+      this.titleTarget.textContent = q.album
     } else if (Object.keys(q).length === 0 || !q.q || (q.q === "" && !q.latest === "")) {
       this.titleTarget.textContent = lang("photos")
     } else {

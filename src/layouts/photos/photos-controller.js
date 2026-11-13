@@ -4,7 +4,6 @@ import throttle from "lodash/throttle"
 import config from "../../data/siteConfig"
 import { lang, trigger, getURLParams, isElementInViewport } from "../../js/utils"
 import photoManager from "../../js/photo-manager"
-import searchAPI from "../../api/search"
 
 export default class extends Controller {
   static get targets() {
@@ -28,15 +27,8 @@ export default class extends Controller {
       // populate page content for the first time
       this.onPopState()
     } else {
-      // select a random id (that will open the carousel)
-      searchAPI.getRandom().then(result => {
-        if (result && result.items && result.items.length > 0 && result.items[0].mid) {
-          trigger("photos:historyPushState", { url: `?id=${result.items[0].mid}` })
-        } else {
-          // fallback if the above doesn't work for some reason
-          this.onPopState()
-        }
-      })
+      // populate the default photo grid without opening a photo
+      this.onPopState()
     }
   }
 
