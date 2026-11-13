@@ -64,6 +64,21 @@ const getMenu = async () => {
   return resp.json()
 }
 
+const getImports = async () => {
+  const url = `${config.BACKEND}/api/imports`
+  const lang = { lang: getLocale() }
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json;charset=UTF-8",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(lang),
+  })
+
+  return resp.json()
+}
+
 const totalRequest = async data => {
   let url = `${config.BACKEND}/api/media/get-total`
   const org = { org: getOrg() }
@@ -244,6 +259,12 @@ const search = params => {
     if (params.donor) {
       const donor = slugify(params.donor)
       query.matching.push({ model: "Donors", field: "name", value: `${donor}` })
+    }
+
+    // if there's an album search attribute defined (advanced search)
+    if (params.album) {
+      const album = slugify(params.album)
+      query.matching.push({ model: "Imports", field: "name", value: `${album}` })
     }
 
     // if there's a photographer search attribute defined (advanced search)
@@ -493,6 +514,7 @@ const getAggregatedYears = () => {
 export default {
   search,
   getMenu,
+  getImports,
   getTotal,
   getDonators,
   getStatic,

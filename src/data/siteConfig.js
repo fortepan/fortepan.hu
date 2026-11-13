@@ -1,9 +1,9 @@
 module.exports = {
   ENV: process.env.ENV,
-  SITE: "https://freedoc.hu",
-  SITE_DEV: "https://freedoc.hu",
-  BACKEND: "https://backend.freedoc.hu",
-  BACKEND_DEV: "https://backend.freedoc.hu",
+  SITE: "https://freedoc.csoszogabriella.hu",
+  SITE_DEV: "https://freedoc.csoszogabriella.hu",
+  BACKEND: "https://admin.csoszogabriella.hu",
+  BACKEND_DEV: "https://admin.csoszogabriella.hu",
   PHOTO_SOURCE: "https://d375g42en4etse.cloudfront.net/",
   PHOTO_BUCKET: "freedoc",
   THUMBNAILS_QUERY_LIMIT: 40,
@@ -16,7 +16,6 @@ module.exports = {
   CAROUSEL_SLIDESHOW_DELAY: 4000,
   DEFAULT_THEME: "light",
   LOCALES: [
-    { code: "en", text: "English" },
     { code: "hu", text: "Magyar" }
   ],
   // LOCALES: {

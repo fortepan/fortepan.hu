@@ -19,12 +19,55 @@ export default class extends Controller {
       "announcementcaption",
       "announcementcontent",
       "buttons",
+      "imports",
     ]
   }
 
   connect() {
     this.getTotalItemsNumber()
     this.renderContent()
+    this.getImports()
+  }
+
+  getImports() {
+    searchAPI.getImports().then(imports => {
+      if (!imports) return
+
+      imports.forEach(album => {
+        const listItem = document.createElement("li")
+        listItem.classList.add("list-item")
+
+        const cover = document.createElement("div")
+        cover.classList.add("list-item__cover")
+
+        const imageHolder = document.createElement("div")
+        imageHolder.classList.add("lazy-image", "list-item__photo")
+
+        const image = document.createElement("img")
+        image.src = photoRes(480, album.cover_image.photo)
+        imageHolder.appendChild(image)
+        cover.appendChild(imageHolder)
+        listItem.appendChild(cover)
+
+        const meta = document.createElement("div")
+        meta.classList.add("list-item__meta")
+
+        const date = document.createElement("p")
+        date.classList.add("text-secondary", "text-small")
+        date.textContent = album.date
+        meta.appendChild(date)
+
+        const title = document.createElement("h5")
+        const titleLink = document.createElement("a")
+        titleLink.href = `/${getLocale()}/photos/?album=${album.name}`
+        titleLink.textContent = album.name
+        title.appendChild(titleLink)
+        meta.appendChild(title)
+        listItem.appendChild(meta)
+
+        this.importsTarget.prepend(listItem)
+      })
+    })
   }
 
   renderContent() {
