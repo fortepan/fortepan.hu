@@ -47,7 +47,9 @@ export default class extends Controller {
       !document.querySelector(".carousel").classList.contains("is-visible") &&
       ((this.element.scrollTop + this.element.offsetHeight >= this.element.scrollHeight - 150 &&
         !photoManager.getLastPhotoDataInContext()) ||
-        (this.element.scrollTop <= 0 && !photoManager.getFirstPhotoDataInContext()))
+        (this.element.scrollTop <= 0 &&
+          photoManager.getFirstPhotoData().order > 0 &&
+          !photoManager.getFirstPhotoDataInContext()))
     ) {
       this.thumbnailsLoading = true
       const insertBefore = this.element.scrollTop <= 0
@@ -130,16 +132,18 @@ export default class extends Controller {
 
     if (photoManager.hasData()) {
       if (insertBefore) {
-        params.search_after = photoManager.getFirstPhotoData().search_after
+        const firstPhoto = photoManager.getFirstPhotoData()
+        params.offset = Math.max(0, firstPhoto.order - params.size)
+        if (params.offset === 0) params.size = firstPhoto.order
         params.reverseOrder = true
       } else {
-        params.search_after = photoManager.getLastPhotoData().search_after
+        params.offset = photoManager.getLastPhotoData().order + 1
       }
 
       // not passing id on once the first round of data loading happened
       delete params.id
     } else {
-      params.from = 0
+      params.offset = 0
     }
 
     if (!params.q) {

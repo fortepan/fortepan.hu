@@ -29,12 +29,8 @@ const loadPhotoData = async (params, silent, lockContext) => {
 
   if (photoData.result.items) {
     if (params && params.reverseOrder) {
-      // prepend the results one by one as they are in reverse order
-      resp.items.forEach(item => {
-        photoData.result.items.unshift(item)
-      })
-      // then reverse the order back to store later as a normal set
-      resp.items.reverse()
+      // prepend the earlier page while preserving its result order
+      photoData.result.items = resp.items.concat(photoData.result.items)
     } else {
       // add the new results to the end
       photoData.result.items = photoData.result.items.concat(resp.items)
@@ -164,10 +160,12 @@ const loadMorePhotoDataInContext = async (insertBefore = false) => {
   Object.assign(params, photoData.context)
 
   if (insertBefore) {
-    params.search_after = getFirstPhotoData().search_after
+    const firstPhoto = getFirstPhotoData()
+    params.offset = Math.max(0, firstPhoto.order - params.size)
+    if (params.offset === 0) params.size = firstPhoto.order
     params.reverseOrder = true
   } else {
-    params.search_after = getLastPhotoData().search_after
+    params.offset = getLastPhotoData().order + 1
   }
 
   // remove the id if it was present
