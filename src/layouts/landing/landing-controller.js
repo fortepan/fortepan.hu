@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 import searchAPI from "../../api/search"
-import { getLocale, numberWithCommas, setPageMeta, photoRes, getOrg } from "../../js/utils"
+import { getLocale, numberWithCommas, photoRes, getOrg } from "../../js/utils"
 
 export default class extends Controller {
   static get targets() {
@@ -11,13 +11,6 @@ export default class extends Controller {
       "totalVal",
       "extraText",
       "homeText",
-      "title",
-      "content",
-      "description",
-      "announcementtitle",
-      "announcementcaption",
-      "announcementcontent",
-      "buttons",
       "imports",
       "importsPagination",
       "importsPrevious",
@@ -28,7 +21,7 @@ export default class extends Controller {
 
   connect() {
     this.getTotalItemsNumber()
-    this.renderContent()
+    this.loadBackgroundImage(this.heroBgTarget.dataset.bgPhoto)
     this.getImports()
   }
 
@@ -104,38 +97,14 @@ export default class extends Controller {
     }
   }
 
-  renderContent() {
-    searchAPI.getLanding().then(data => {
-      setPageMeta(data.title, data.content, null)
-      this.loadBackgroundImage(data.media)
-      this.contentTarget.innerText = data.description_long_on_right
-      this.descriptionTarget.innerText = data.description_short_on_left
-      this.announcementtitleTarget.innerText = data.announcement_title
-      this.announcementcaptionTarget.innerText = data.announcement_caption
-      this.announcementcontentTarget.innerText = data.announcement_content
-      this.renderButtons(data.buttons)
-    })
-  }
-
-  renderButtons(buttons) {
-    buttons.forEach(item => {
-      const button = document.createElement("a")
-      button.textContent = item.text
-      button.innerHTML += '&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10"> <path   fill="none"   stroke="currentColor"   stroke-linecap="round"   stroke-linejoin="round"   stroke-width="2"   d="M2,6 L6,10 L10,6 M6,-2 L6,9"   transform="rotate(-90 7 4)" /></svg>'
-      button.classList.add("button")
-      button.href = item.link
-      button.classList.add("button--medium")
-      button.classList.add("button--primary")
-      this.buttonsTarget.appendChild(button)
-    });
-  }
-
   /**
    * Load photos randomly to the hero background
    */
   loadBackgroundImage(photo) {
+    if (!photo) return
+
     const img = new Image()
-    img.src = photoRes('large', photo.photo)
+    img.src = photoRes('large', photo)
     const onLoad = () => {
       this.heroBgTarget.style.backgroundImage = `url("${img.src}")`
       this.heroBgTarget.classList.add("is-visible")

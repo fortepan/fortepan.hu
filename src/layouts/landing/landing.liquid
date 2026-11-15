@@ -9,18 +9,24 @@ layout: base/base.liquid
   data-controller="landing">
   <section class="home__hero">
     <div class="home__announcement">
-      <div class="home__announcement__caption caption" data-landing-target="announcementcaption">{{ Loading }}</div>
+      <div class="home__announcement__caption caption" data-landing-target="announcementcaption">{{ homeHero.announcement_caption | escape }}</div>
       <h1 class="home__announcement__title">
-        <strong data-landing-target="announcementtitle"></strong>
+        <strong data-landing-target="announcementtitle">{{ homeHero.announcement_title | escape }}</strong>
       </h1>
-      <div class="home__announcement__blurb p" data-landing-target="announcementcontent"></div>
-      <div class="home__announcement__actions" data-landing-target="buttons"></div>
+      <div class="home__announcement__blurb p" data-landing-target="announcementcontent">{{ homeHero.announcement_content | escape | newline_to_br }}</div>
+      <div class="home__announcement__actions" data-landing-target="buttons">
+        {% for button in homeHero.buttons %}
+          <a class="button button--medium button--primary" href="{{ button.link | escape }}">
+            {{ button.text | escape }}&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2,6 L6,10 L10,6 M6,-2 L6,9" transform="rotate(-90 7 4)" /></svg>
+          </a>
+        {% endfor %}
+      </div>
 
     </div>
     <div
       class="home__hero__background"
       data-landing-target="heroBg"
-      data-bg-id="{{ announcement.cover_image }}"></div>
+      data-bg-photo="{{ homeHero.media.photo | escape }}"></div>
   </section>
 
   <section class="home__content">
@@ -68,8 +74,8 @@ layout: base/base.liquid
     </div>
 
     <div class="home__intro">
-      <h3 class="home__intro__headline" data-landing-target="description"></h3>
-      <div class="home__intro__text" data-landing-target="content"></div>
+      <h3 class="home__intro__headline" data-landing-target="description">{{ homeHero.description_short_on_left | escape }}</h3>
+      <div class="home__intro__text" data-landing-target="content">{{ homeHero.description_long_on_right | escape | newline_to_br }}</div>
     </div>
   </section>
 
