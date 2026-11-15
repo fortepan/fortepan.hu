@@ -7,7 +7,6 @@ const https = require("https")
 // matches (deduped). The backend search index is a flat word list per
 // locale (no per-field grouping), so every key receives the same word list.
 const KEYS = {
-  HU: ["cimke_name"],
   EN: ["cimke_name"],
 }
 

@@ -1,7 +1,7 @@
 ---
 layout: landing/landing.liquid
 permalink: "/"
-locale: hu
+locale: en
   # actions:
   # - label: 90 fontos kép
   #   style: primary

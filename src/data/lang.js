@@ -1,5 +1,5 @@
 module.exports = {
-  hu: {
+  en: {
     about_us: "Rólunk",
     add_tag: "Kulcsszó hozzáadása",
     advanced_search: "Részletes keresés",

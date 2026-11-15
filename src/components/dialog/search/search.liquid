@@ -15,6 +15,7 @@
       <form class="dialog__form dialog-search__form" data-dialog--search-target="form">
         {% include selectize-control/selectize-control.liquid 
                    class:'selectize-control--wide dialog-search__selectize'
+                   placeholder:lang[locale].search_more
                    stimulus_target:'data-dialog--search-target="input"' 
         %}
         <div class="dialog-search__actions">

@@ -16,7 +16,7 @@ module.exports = {
   CAROUSEL_SLIDESHOW_DELAY: 4000,
   DEFAULT_THEME: "light",
   LOCALES: [
-    { code: "hu", text: "Magyar" }
+    { code: "en", text: "Magyar" }
   ],
   AGE_RESTRICTION_TAG: "18+",
 }

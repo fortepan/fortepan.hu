@@ -21,7 +21,7 @@ const getLanding = async () => {
       "--header",
       "Accept: application/json",
       "--data",
-      JSON.stringify({ org: null, lang: "hu" }),
+      JSON.stringify({ org: null, lang: "en" }),
     ],
     { maxBuffer: 16 * 1024 * 1024 }
   )

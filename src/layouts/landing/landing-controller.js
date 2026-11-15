@@ -114,36 +114,12 @@ export default class extends Controller {
   getTotalItemsNumber() {
     searchAPI.getTotal().then(data => {
       let langvar = {
-        italy: {
-          en: "photos in Photolux Festival Collection",
-          hu: "kép a Photolux Festival gyűjteményében",
-          pl: "zdjęć w kolekcji Photolux Festival",
-          it: "immagini nella collezione Photolux Festival"
-        },
-        poland: {
-          en: "photos in Fotofestiwal Collection",
-          hu: "kép a Fotofestiwal Collection gyűjteményében",
-          pl: "zdjęć w kolekcji Fotofestiwal",
-          it: "immagini nella collezione Fotofestiwal"
-        },
-        hungary: {
-          en: "photos in Fortepan Collection",
-          hu: "kép a Fortepan gyűjteményében",
-          pl: "zdjęć w kolekcji Fortepan",
-          it: "immagini nella collezione Fortepan"
-        },
         null: {
-          en: "photos in total",
+          en: "kép összesen",
           hu: "kép összesen",
           pl:  "zdjęć",
           it: "immagini in totale"
         },
-      }
-      let homeT = {
-        en: "Browse all photos of the Fortepan Method Project!",
-        it: "Naviga tutte le immagini del Progetto Fortepan Method!",
-        hu: "Nézze meg a Fortepan Method Projekt összes képét",
-        pl: "Przeglądaj wszystkie zdjęcia z projektu Fortepan Method!"
       }
       this.totalValTarget.textContent = numberWithCommas(data.total)
       this.extraTextTarget.textContent = langvar[getOrg()][getLocale()]
