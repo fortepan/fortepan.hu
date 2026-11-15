@@ -6,16 +6,7 @@ import { getLocale, numberWithCommas, photoRes, getOrg } from "../../js/utils"
 export default class extends Controller {
   static get targets() {
     return [
-      "heroBg",
-      "total",
-      "totalVal",
-      "extraText",
-      "homeText",
-      "imports",
-      "importsPagination",
-      "importsPrevious",
-      "importsPage",
-      "importsNext",
+      "heroBg", "total", "totalVal", "extraText", "homeText", "imports", "importsSentinel",
     ]
   }
 
@@ -30,30 +21,41 @@ export default class extends Controller {
       if (!Array.isArray(imports)) return
 
       this.imports = imports.slice().reverse()
-      this.importsPerPage = 12
-      this.importsPage = 0
-      this.renderImports()
+      this.importsLoaded = 0
+      this.importsPerLoad = 12
+
+      this.importsObserver = new IntersectionObserver(
+        entries => {
+          if (entries.some(entry => entry.isIntersecting)) this.loadMoreImports()
+        },
+        { root: this.element, rootMargin: "300px 0px" }
+      )
+      this.importsObserver.observe(this.importsSentinelTarget)
     })
   }
 
-  renderImports() {
-    const pageCount = Math.ceil(this.imports.length / this.importsPerPage)
-    const start = this.importsPage * this.importsPerPage
-    const albums = this.imports.slice(start, start + this.importsPerPage)
-    this.importsTarget.textContent = ""
+  disconnect() {
+    if (this.importsObserver) this.importsObserver.disconnect()
+  }
+
+  loadMoreImports() {
+    const albums = this.imports.slice(this.importsLoaded, this.importsLoaded + this.importsPerLoad)
 
     albums.forEach(album => {
       const listItem = document.createElement("li")
       listItem.classList.add("list-item")
 
-      const cover = document.createElement("div")
+      const cover = document.createElement("a")
       cover.classList.add("list-item__cover")
+      cover.href = `/photos/?album=${encodeURIComponent(album.name)}`
+      cover.setAttribute("aria-label", album.name)
 
       const imageHolder = document.createElement("div")
       imageHolder.classList.add("lazy-image", "list-item__photo")
 
       const image = document.createElement("img")
       image.src = photoRes(480, album.cover_image.photo)
+      image.loading = "lazy"
       imageHolder.appendChild(image)
       cover.appendChild(imageHolder)
       listItem.appendChild(cover)
@@ -68,7 +70,7 @@ export default class extends Controller {
 
       const title = document.createElement("h5")
       const titleLink = document.createElement("a")
-      titleLink.href = `/photos/?album=${encodeURIComponent(album.name)}`
+      titleLink.href = cover.href
       titleLink.textContent = album.name
       title.appendChild(titleLink)
       meta.appendChild(title)
@@ -77,23 +79,12 @@ export default class extends Controller {
       this.importsTarget.appendChild(listItem)
     })
 
-    this.importsPaginationTarget.hidden = pageCount <= 1
-    this.importsPreviousTarget.disabled = this.importsPage === 0
-    this.importsNextTarget.disabled = this.importsPage >= pageCount - 1
-    this.importsPageTarget.textContent = `${this.importsPage + 1} / ${pageCount}`
-  }
-
-  previousImports() {
-    if (this.importsPage > 0) {
-      this.importsPage -= 1
-      this.renderImports()
-    }
-  }
-
-  nextImports() {
-    if ((this.importsPage + 1) * this.importsPerPage < this.imports.length) {
-      this.importsPage += 1
-      this.renderImports()
+    this.importsLoaded += albums.length
+    if (this.importsLoaded >= this.imports.length) {
+      this.importsObserver.disconnect()
+    } else {
+      this.importsObserver.unobserve(this.importsSentinelTarget)
+      this.importsObserver.observe(this.importsSentinelTarget)
     }
   }
 

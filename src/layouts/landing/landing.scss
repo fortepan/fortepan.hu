@@ -214,6 +214,10 @@
   }
 }
 
+.home__usp__sentinel {
+  height: 1px;
+}
+
 .home__usp__list {
   display: flex;
   flex-wrap: wrap;
@@ -284,23 +288,6 @@
 
   .list-item:hover .list-item__photo {
     filter: brightness(0.7);
-  }
-}
-
-.home__usp__pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: rem(16px);
-  margin-top: rem(48px);
-
-  &[hidden] {
-    display: none;
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: default;
   }
 }
 

@@ -58,19 +58,7 @@ layout: base/base.liquid
 
     <div class="home__usp home__usp--collections">
       <ul class="home__usp__list" data-landing-target="imports"></ul>
-      <nav class="home__usp__pagination" data-landing-target="importsPagination" aria-label="Album pages" hidden>
-        <button
-          class="button button--secondary button--medium"
-          type="button"
-          data-landing-target="importsPrevious"
-          data-action="click->landing#previousImports">{{ lang[locale].prev }}</button>
-        <span data-landing-target="importsPage" aria-live="polite"></span>
-        <button
-          class="button button--secondary button--medium"
-          type="button"
-          data-landing-target="importsNext"
-          data-action="click->landing#nextImports">{{ lang[locale].next }}</button>
-      </nav>
+      <div class="home__usp__sentinel" data-landing-target="importsSentinel" aria-hidden="true"></div>
     </div>
 
     <div class="home__intro">
