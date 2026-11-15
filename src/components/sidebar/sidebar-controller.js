@@ -8,7 +8,7 @@ import listManager from "../../js/list-manager"
 
 export default class extends Controller {
   static get targets() {
-    return ["location", "description", "year", "donor", "author", "mid", "tags"]
+    return ["location", "description", "year", "mid", "tags"]
   }
 
   connect() {
@@ -68,16 +68,7 @@ export default class extends Controller {
 
     this.midTarget.innerHTML = `<a href="${baseUrl}?id=${data.mid}">${data.mid}</a>`
     this.yearTarget.innerHTML = `<a href="${baseUrl}?year=${data.year}">${yrStr(data.year)}</a>`
-    this.donorTarget.innerHTML = `<a href="${baseUrl}?donor=${encodeURIComponent(data.donor)}">${data.donor}</a>`
 
-    if (data.author) {
-      this.authorTarget.innerHTML = `<a href="${baseUrl}?photographer=${encodeURIComponent(data.author)}">${
-        data.author
-      }</a>`
-      this.authorTarget.parentNode.style.display = "block"
-    } else {
-      this.authorTarget.parentNode.style.display = "none"
-    }
 
     if (!appState("is-lists")) {
       // bind history api calls to sidabar anchors

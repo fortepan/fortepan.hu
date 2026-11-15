@@ -127,7 +127,7 @@ const selectPhotoById = (id, noMeta) => {
   if (noMeta != false) {
     setPageMeta(
       `#${result.data.mid}`,
-      `${result.data.description ? `${result.data.description} — ` : ""}${lang("donor")}: ${result.data.donor} (${
+      `${result.data.description ? `${result.data.description} — ` : ""} (${
         result.data.year
       })`,
       photoRes(480, result.data.photo)
