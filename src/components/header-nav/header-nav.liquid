@@ -27,7 +27,6 @@
 
     <div class="header-nav__actions__group header-nav__actions__group--items">
       <a class="header-nav__link header-nav__link--top header-nav__link--top-action" href="/photos/">{{ lang[locale].photos }}</a>
-      <a class="header-nav__link header-nav__link--top header-nav__link--top-action" href="/photos/?latest">{{ lang[locale].latest }}</a>
     </div>
 
     <div class="header-nav__actions__group header-nav__actions__group--nav">
@@ -51,9 +50,6 @@
   </div>
 
   <div class="header-nav__popup" data-header-nav-target="popup menu">
-    <a class="header-nav__link" href="{{siteConfig.SITE}}/static/?content=privacy-policy">{{ lang[locale].privacy_policy }}</a>
-    <a href="/lists/" class="header-nav__link header-nav__link--top header-nav__link--separator-after" id="HeaderLists">{{ lang[locale].lists }}</a>
-    <h6>{{ lang[locale].settings }}</h6>
     <a href="#" class="header-nav__link header-nav__link--top" data-controller="theme" data-action="click->header-nav#toggleTheme theme:toggleTheme@document->theme#toggleTheme">
       {{ lang[locale].darkmode }}
       <span class="header-nav__toggle-switch"></span>
