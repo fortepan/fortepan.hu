@@ -6,7 +6,7 @@ import { getLocale, numberWithCommas, photoRes, getOrg } from "../../js/utils"
 export default class extends Controller {
   static get targets() {
     return [
-      "heroBg", "total", "totalVal", "extraText", "homeText", "imports", "importsSentinel",
+      "heroBg", "total", "totalVal", "homeText", "imports", "importsSentinel",
     ]
   }
 
@@ -20,7 +20,7 @@ export default class extends Controller {
     searchAPI.getImports().then(imports => {
       if (!Array.isArray(imports)) return
 
-      this.imports = imports.slice().reverse()
+      this.imports = imports
       this.importsLoaded = 0
       this.importsPerLoad = 12
 
@@ -121,12 +121,7 @@ export default class extends Controller {
           it: "immagini in totale"
         },
       }
-      this.totalValTarget.textContent = numberWithCommas(data.total)
-      this.extraTextTarget.textContent = langvar[getOrg()][getLocale()]
-      if (null != getOrg())
-        this.homeTextTarget.textContent = homeT[getLocale()]
-      
-
+      this.totalValTarget.textContent = numberWithCommas(data.total) + ' kép összesen'
       this.totalTarget.classList.add("is-visible")
     })
   }
