@@ -1,10 +1,9 @@
 import { Controller } from "stimulus"
 import config from "../../../data/siteConfig"
-import { lang, photoRes } from "../../../js/utils"
+import { getLocale } from "../../../js/utils"
 import { appState } from "../../../js/app"
 import photoManager from "../../../js/photo-manager"
 import listManager from "../../../js/list-manager"
-import { AST_Null } from "terser"
 
 export default class extends Controller {
   static get targets() {
@@ -22,13 +21,14 @@ export default class extends Controller {
 
   downloadImage() {
     const data = appState("is-lists") ? listManager.getSelectedPhoto() : photoManager.getSelectedPhotoData()
+    const iframe = document.createElement("iframe")
 
+    iframe.width = "100%"
+    iframe.height = "310px"
+    iframe.style.border = "none"
+    iframe.style.overflowX = "hidden"
+    iframe.src = `${config.BACKEND}/downloadRequests/add/${data.id}?lang=${getLocale()}`
     this.element.classList.add("is-visible")
-    this.contentTarget.innerHTML = lang("dialog_download").replace("$donor", `<br/><b>Fortepan / ${data.donor} ${(data.author) ? '/ ' + data.author : ''}</b>`)
-
-    const a = document.createElement("a")
-    a.href = config.BACKEND+'/api/media/download-link/'+data.photo
-    // data.photo.split('.').slice(-1)
-    a.click()
+    this.contentTarget.appendChild(iframe)
   }
 }
