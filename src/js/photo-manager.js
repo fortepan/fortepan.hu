@@ -52,8 +52,9 @@ const loadPhotoData = async (params, silent, lockContext) => {
   // storing the aggregated years (photo count per all year in search range) in the results
   // -- only once per search context
   if (!photoData.result.years || !photoData.result.total || (!lockContext && resp.years)) {
-    // load the total aggregated years if id or year is present (in which case there's only one year loaded)
-    if (!resp.years || resp.years.length <= 1) {
+    // Load the full context aggregation when the results are narrowed to a photo or year.
+    // Otherwise the initial search already includes the aggregation, even if it has one year.
+    if (!resp.years || params.id || params.year) {
       const contextParams = {}
       Object.assign(contextParams, params)
       delete contextParams.id
