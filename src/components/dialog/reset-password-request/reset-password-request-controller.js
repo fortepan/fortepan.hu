@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import { trigger, lang, escapeHTML } from "../../../js/utils"
 import auth from "../../../api/auth"
+import { isMaintenanceBlocked } from "../../../api/maintenance"
 
 export default class extends Controller {
   static get targets() {
@@ -50,6 +51,9 @@ export default class extends Controller {
   }
 
   show() {
+    // Maintenance: show the "temporarily unavailable" message instead of the form
+    if (isMaintenanceBlocked()) return
+
     this.element.classList.add("is-visible")
     this.emailTarget.focus()
   }

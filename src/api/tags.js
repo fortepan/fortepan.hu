@@ -1,7 +1,10 @@
 import config from "../data/siteConfig"
 import { appState } from "../js/app"
+import { assertWritable } from "./maintenance"
 
 const addTags = async (tags, photoId) => {
+  assertWritable()
+
   const data = {
     cimke: tags,
     image: photoId,

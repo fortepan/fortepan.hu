@@ -82,6 +82,8 @@ module.exports = {
     load_more: "Még több kép",
     location: "Helyszín",
     login: "Belépés",
+    maintenance_unavailable:
+      "Ez a funkció szerverfrissítés miatt átmenetileg nem érhető el. Kérjük, próbálja meg később.",
     menu: "Menü",
     next: "Következő",
     notifications: "Értesítések",
@@ -281,6 +283,7 @@ module.exports = {
     load_more: "Load more",
     location: "Location",
     login: "Login",
+    maintenance_unavailable: "This feature is temporarily unavailable due to a server update. Please try again later.",
     menu: "Menu",
     next: "Next",
     notifications: "Notifications",
