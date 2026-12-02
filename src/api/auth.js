@@ -1,7 +1,6 @@
 import { trigger, validateEmail } from "../js/utils"
 import config from "../data/siteConfig"
 import { appState, setAppState, removeAppState } from "../js/app"
-import { MAINTENANCE_MODE, assertWritable } from "./maintenance"
 
 let initialAuthCheck = false
 
@@ -12,8 +11,7 @@ const setLoginStatus = isUserSignedIn => {
     setAppState("auth-signed-in")
   } else {
     removeAppState("auth-signed-in")
-    // in maintenance mode keep the stored session data, so users are still signed in once it is switched off
-    if (!MAINTENANCE_MODE) localStorage.removeItem("auth")
+    localStorage.removeItem("auth")
   }
 
   // trigger a custom event:
@@ -26,8 +24,6 @@ const setLoginStatus = isUserSignedIn => {
 }
 
 const signin = async body => {
-  assertWritable()
-
   const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/user/login?_format=json`
 
   const resp = await fetch(url, {
@@ -71,8 +67,6 @@ const signout = async () => {
 }
 
 const signup = async body => {
-  assertWritable()
-
   const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/user/register?_format=json`
 
   const resp = await fetch(url, {
@@ -93,8 +87,6 @@ const signup = async body => {
 }
 
 const forgot = async val => {
-  assertWritable()
-
   const body = {
     data: {
       type: "user--password-reset",
@@ -125,8 +117,6 @@ const forgot = async val => {
 }
 
 const resetPassword = async pass => {
-  assertWritable()
-
   if (window.location.pathname.indexOf("/user/reset/") === -1) throw Error()
 
   const credentialKeys = ["user", "timestamp", "hash"]
@@ -167,15 +157,6 @@ const resetPassword = async pass => {
 }
 
 const getUserStatus = async () => {
-  // Maintenance: treat everyone as signed out without asking Drupal, so no list/tag editing UI is offered.
-  // Wait a tick like a real request would, so every controller listening to auth:loginStatus is connected.
-  if (MAINTENANCE_MODE) {
-    await new Promise(resolve => {
-      setTimeout(resolve)
-    })
-    return false
-  }
-
   const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/user/login_status?_format=json`
   const resp = await fetch(url, {
     method: "GET",

@@ -1,11 +1,8 @@
 import config from "../data/siteConfig"
 import { elasticRequest } from "./elastic-client"
 import { appState } from "../js/app"
-import { assertWritable } from "./maintenance"
 
 const createList = async (name, description, isPrivate = false) => {
-  assertWritable()
-
   const authData = JSON.parse(localStorage.getItem("auth")) || {}
   const data = {
     data: {
@@ -38,8 +35,6 @@ const createList = async (name, description, isPrivate = false) => {
 }
 
 const editList = async (uuid, name, description, isPrivate = false) => {
-  assertWritable()
-
   const authData = JSON.parse(localStorage.getItem("auth")) || {}
   const data = {
     data: {
@@ -74,8 +69,6 @@ const editList = async (uuid, name, description, isPrivate = false) => {
 }
 
 const deleteList = async uuid => {
-  assertWritable()
-
   const authData = JSON.parse(localStorage.getItem("auth")) || {}
 
   const url = `${
@@ -96,8 +89,6 @@ const deleteList = async uuid => {
 }
 
 const addToList = async (photoId, listId) => {
-  assertWritable()
-
   const url = `${
     appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
   }/fortepan/flag/${photoId}/${listId}`
@@ -116,8 +107,6 @@ const addToList = async (photoId, listId) => {
 }
 
 const deleteFromList = async (photoId, listId) => {
-  assertWritable()
-
   const url = `${
     appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
   }/fortepan/unflag/${photoId}/${listId}`
