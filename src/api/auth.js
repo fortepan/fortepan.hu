@@ -60,10 +60,10 @@ const signout = async () => {
     },
   })
 
-  if (resp.status === 204) {
-    trigger("auth:signedOut")
-    setLoginStatus(false)
-  }
+  if (resp.status !== 204) throw resp.status
+
+  trigger("auth:signedOut")
+  setLoginStatus(false)
 }
 
 const signup = async body => {

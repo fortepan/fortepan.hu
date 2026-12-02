@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import throttle from "lodash/throttle"
 import auth from "../../api/auth"
 import siteConfig from "../../data/siteConfig"
-import { trigger } from "../../js/utils"
+import { trigger, lang } from "../../js/utils"
 import { appState } from "../../js/app"
 
 export default class extends Controller {
@@ -103,7 +103,14 @@ export default class extends Controller {
 
   signOut(e) {
     e.preventDefault()
-    auth.signout()
+    auth
+      .signout()
+      .then(() => {
+        trigger("snackbar:show", { message: lang("user_signout_success"), status: "success", autoHide: true })
+      })
+      .catch(() => {
+        trigger("snackbar:show", { message: lang("user_signout_error"), status: "error", autoHide: true })
+      })
   }
 
   showSigninDialog(e) {
