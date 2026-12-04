@@ -2,7 +2,7 @@ import { Controller } from "stimulus"
 
 import throttle from "lodash/throttle"
 import config from "../../data/siteConfig"
-import { lang, trigger, getURLParams, isElementInViewport } from "../../js/utils"
+import { lang, trigger, getURLParams, getPrettyURLValues, isElementInViewport } from "../../js/utils"
 import photoManager from "../../js/photo-manager"
 
 export default class extends Controller {
@@ -129,6 +129,8 @@ export default class extends Controller {
 
     // merge params with query params
     Object.assign(params, getURLParams())
+    const [route, albumSlug] = getPrettyURLValues()
+    if (route === "album" && albumSlug) params.album = albumSlug
 
     if (photoManager.hasData()) {
       if (insertBefore) {

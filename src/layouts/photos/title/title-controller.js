@@ -1,5 +1,5 @@
 import { Controller } from "stimulus"
-import { lang, getURLParams, numberWithCommas, yrStr } from "../../../js/utils"
+import { lang, getURLParams, getPrettyURLValues, numberWithCommas, yrStr } from "../../../js/utils"
 
 export default class extends Controller {
   static get targets() {
@@ -9,12 +9,15 @@ export default class extends Controller {
   setTitle(e) {
     const photosCount = e.detail.count
     const q = getURLParams()
+    const [route] = getPrettyURLValues()
 
     // set main title
     if (typeof q.latest !== "undefined") {
       this.titleTarget.textContent = lang("latest")
     } else if (q.album) {
       this.titleTarget.textContent = q.album
+    } else if (route === "album") {
+      // Keep the generated album title rendered in the page template.
     } else if (Object.keys(q).length === 0 || !q.q || (q.q === "" && !q.latest === "")) {
       this.titleTarget.textContent = lang("photos")
     } else {

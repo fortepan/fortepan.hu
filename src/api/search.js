@@ -263,8 +263,7 @@ const search = params => {
 
     // if there's an album search attribute defined (advanced search)
     if (params.album) {
-      const album = slugify(params.album)
-      query.matching.push({ model: "Imports", field: "name", value: `${album}` })
+      query.matching.push({ model: "Imports", field: "slug", value: `${params.album}` })
     }
 
     // if there's a photographer search attribute defined (advanced search)

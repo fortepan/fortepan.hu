@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <meta name="description" content="{{ description }}" />
+    <meta name="description" content="{{ description | escape }}" />
     <meta name="apple-mobile-web-app-title" content="Freedoc">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -22,20 +22,28 @@
     <link rel="icon" type="image/x-icon" href="{{ site_url }}/favicon.ico">
     <meta name="theme-color" content="#F73F13">
 
-    <meta property="twitter:image:src" content="{{ site_url }}/images/social/freedoc-twitter-1.jpg" />
+    {% if featuredImage %}
+      <meta property="twitter:image:src" content="{{ featuredImage | escape }}" />
+    {% else %}
+      <meta property="twitter:image:src" content="{{ site_url }}/images/social/freedoc-twitter-1.jpg" />
+    {% endif %}
     <meta property="twitter:site" content="@Freedoc" />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="{{ title }}" />
-    <meta property="twitter:description" content="{{ description }}" />
+    <meta property="twitter:title" content="{{ title | escape }} | FreeDoc" />
+    <meta property="twitter:description" content="{{ description | escape }}" />
 
-    <meta property="og:image" content="{{ site_url }}/images/social/freedoc-facebook-1.jpg" />
+    {% if featuredImage %}
+      <meta property="og:image" content="{{ featuredImage | escape }}" />
+    {% else %}
+      <meta property="og:image" content="{{ site_url }}/images/social/freedoc-facebook-1.jpg" />
+    {% endif %}
     <meta property="og:site_name" content="Freedoc" />
     <meta property="og:type" content="object" />
-    <meta property="og:title" content="{{ title }}" />
-    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:title" content="{{ title | escape }} | FreeDoc" />
+    <meta property="og:description" content="{{ description | escape }}" />
 
 
-    <title>{{ title }}</title>
+    <title>{{ title | escape }}</title>
 
     <link rel="stylesheet" href="https://use.typekit.net/shi7abw.css" />
     <link

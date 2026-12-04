@@ -47,7 +47,7 @@ export default class extends Controller {
 
       const cover = document.createElement("a")
       cover.classList.add("list-item__cover")
-      cover.href = `/photos/?album=${encodeURIComponent(album.name)}`
+      cover.href = `/album/${album.slug}`
       cover.setAttribute("aria-label", album.name)
 
       const imageHolder = document.createElement("div")
