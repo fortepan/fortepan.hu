@@ -36,7 +36,7 @@ Browse to http://localhost:8080.
 or, if you want to take full advantage of Netlify's local dev env (testing redirects and AWS Lambda functions):
 
 ```
-$ netlify dev
+$ npx netlify@latest dev
 ```
 
 In this case, browse to http://localhost:8888.

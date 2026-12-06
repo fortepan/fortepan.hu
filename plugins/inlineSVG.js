@@ -1,37 +1,34 @@
 const fs = require("fs")
 const path = require("path")
 
-module.exports = liquidEngine => {
+module.exports = () => {
   return {
     parse(tagToken) {
       this.args = tagToken.args
     },
-    render(scope) {
-      // Resolve variables
-      const args = {}
-      this.args.split(" ").forEach(arg => {
-        args[arg.split(":")[0]] = liquidEngine.evalValue(arg.split(":")[1], scope)
-      })
+    async render(ctx) {
+      const args = Object.fromEntries(
+        await Promise.all(
+          this.args.split(" ").map(async arg => {
+            const [key, value] = arg.split(":")
+            return [key, await this.liquid.evalValue(value, ctx)]
+          })
+        )
+      )
 
       if (path.extname(args.src) !== ".svg") {
-        return Promise.reject(new Error("inlineSVG requires a filetype of svg"))
+        throw new Error("inlineSVG requires a filetype of svg")
       }
 
-      // read svg file content
-      const data = fs.readFileSync(args.src, (err, contents) => {
-        if (err) {
-          return Promise.reject(err)
-        }
-        return contents
-      })
+      const data = await fs.promises.readFile(path.resolve(process.cwd(), args.src), "utf8")
 
-      // inject exta attributes
+      // Inject extra attributes.
       let attributes = ""
       Object.keys(args).forEach(arg => {
         if (arg !== "src") attributes += `${arg}="${args[arg]}" `
       })
 
-      return Promise.resolve(data.toString("utf8").replace("<svg ", `<svg ${attributes}`))
+      return data.replace("<svg", `<svg ${attributes}`)
     },
   }
 }

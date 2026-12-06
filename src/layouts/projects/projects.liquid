@@ -10,7 +10,7 @@ layout: article/article.liquid
       <p>{{ project.description }}</p>
       <div class="project-funding">
         {%- if project.funding_logo -%}
-        <div class="project-logo"><img src="{{ project.funding_logo }}" alt="{{ project.title | escapeHTML }}"></div>
+        <div class="project-logo"><img src="{{ project.funding_logo }}" alt="{{ project.title | escape }}"></div>
         {%- endif -%}
         <p class="project-funding-info text-medium">{{ project.funding_info }}</p>
       </div>

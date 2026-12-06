@@ -30,7 +30,7 @@ use_front_matter_path: false
 file_template: ":filename:"
 build:
   install_dependencies_command: npm install
-  preview_docker_image: node:10
+  preview_docker_image: node:24.12.0
   mount_path: "/srv"
   working_dir: "/srv"
   instant_preview_command: npm run forestry:preview
