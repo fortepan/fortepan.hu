@@ -134,11 +134,13 @@ const search = params => {
     }
 
     // set a query for getting the recently added items
+    // latestDate is passed as an ISO date string (like cfrom/cto), so the result doesn't depend on
+    // whether the index reads numeric dates as seconds or milliseconds
     if (params.latest === "") {
       query.bool.must.push({
         range: {
           created: {
-            gt: Date.parse(window.latestDate) / 1000,
+            gt: window.latestDate,
           },
         },
       })
