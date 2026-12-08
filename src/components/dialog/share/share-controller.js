@@ -22,7 +22,7 @@ export default class extends Controller {
 
   shareOnFacebook(e) {
     e.preventDefault()
-    const url = `https://www.facebook.com/dialog/share?app_id=498572111052804&href=${encodeURIComponent(
+    const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
       `${window.location.origin}/photos/?id=${this.imageData.mid}`
     )}`
     window.open(url, "_blank")

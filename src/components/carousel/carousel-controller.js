@@ -172,6 +172,13 @@ export default class extends Controller {
     const id = e && e.detail && e.detail.data ? e.detail.data.mid : photoId
 
     if (id) {
+      if (this.role !== "lists") {
+        const photoUrl = `/photos/?id=${id}`
+        if (`${window.location.pathname}${window.location.search}` !== photoUrl) {
+          window.history.pushState(null, "", photoUrl)
+        }
+      }
+
       if (!this.element.classList.contains("is-visible")) this.show()
 
       this.hideAllPhotos()
