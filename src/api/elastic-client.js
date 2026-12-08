@@ -1,7 +1,5 @@
-import { appState } from "../js/app"
-
 export const elasticRequest = async (data, index = "media") => {
-  const r = await fetch(`/api/elastic/${appState("is-dev") ? "dev" : "prod"}/${index}/_search`, {
+  const r = await fetch(`/api/elastic/${index}/_search`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

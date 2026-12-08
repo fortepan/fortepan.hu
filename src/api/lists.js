@@ -1,6 +1,5 @@
 import config from "../data/siteConfig"
 import { elasticRequest } from "./elastic-client"
-import { appState } from "../js/app"
 
 const createList = async (name, description, isPrivate = false) => {
   const authData = JSON.parse(localStorage.getItem("auth")) || {}
@@ -14,7 +13,7 @@ const createList = async (name, description, isPrivate = false) => {
       },
     },
   }
-  const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/jsonapi/taxonomy_term/private`
+  const url = `${config().DRUPAL_HOST}/jsonapi/taxonomy_term/private`
   const resp = await fetch(url, {
     method: "POST",
     credentials: "include",
@@ -48,9 +47,7 @@ const editList = async (uuid, name, description, isPrivate = false) => {
     },
   }
 
-  const url = `${
-    appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
-  }/jsonapi/taxonomy_term/private/${uuid}`
+  const url = `${config().DRUPAL_HOST}/jsonapi/taxonomy_term/private/${uuid}`
 
   const resp = await fetch(url, {
     method: "PATCH",
@@ -71,9 +68,7 @@ const editList = async (uuid, name, description, isPrivate = false) => {
 const deleteList = async uuid => {
   const authData = JSON.parse(localStorage.getItem("auth")) || {}
 
-  const url = `${
-    appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
-  }/jsonapi/taxonomy_term/private/${uuid}`
+  const url = `${config().DRUPAL_HOST}/jsonapi/taxonomy_term/private/${uuid}`
 
   const resp = await fetch(url, {
     method: "DELETE",
@@ -89,9 +84,7 @@ const deleteList = async uuid => {
 }
 
 const addToList = async (photoId, listId) => {
-  const url = `${
-    appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
-  }/fortepan/flag/${photoId}/${listId}`
+  const url = `${config().DRUPAL_HOST}/fortepan/flag/${photoId}/${listId}`
 
   const resp = await fetch(url, {
     method: "POST",
@@ -107,9 +100,7 @@ const addToList = async (photoId, listId) => {
 }
 
 const deleteFromList = async (photoId, listId) => {
-  const url = `${
-    appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
-  }/fortepan/unflag/${photoId}/${listId}`
+  const url = `${config().DRUPAL_HOST}/fortepan/unflag/${photoId}/${listId}`
 
   const resp = await fetch(url, {
     method: "POST",
@@ -125,7 +116,7 @@ const deleteFromList = async (photoId, listId) => {
 }
 
 const getLists = async () => {
-  const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/fortepan/lists/created/desc`
+  const url = `${config().DRUPAL_HOST}/fortepan/lists/created/desc`
 
   const resp = await fetch(url, {
     method: "GET",
@@ -141,7 +132,7 @@ const getLists = async () => {
 }
 
 const getListPhotos = async id => {
-  const url = `${appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST}/fortepan/flags/${id}/created/asc`
+  const url = `${config().DRUPAL_HOST}/fortepan/flags/${id}/created/asc`
   const resp = await fetch(url, {
     method: "GET",
     credentials: "include",
@@ -157,9 +148,7 @@ const getListPhotos = async id => {
 
 // return all the lists of the current logged in user that contains a given image
 const getContainingLists = async photoId => {
-  const url = `${
-    appState("is-dev") ? config().DRUPAL_HOST_DEV : config().DRUPAL_HOST
-  }/fortepan/lists/created/desc/${photoId}`
+  const url = `${config().DRUPAL_HOST}/fortepan/lists/created/desc/${photoId}`
 
   const resp = await fetch(url, {
     method: "GET",

@@ -2,16 +2,9 @@ const fetch = require("node-fetch")
 
 // Index names come from the environment (see .env.example), read per request
 const INDEX_ENV_VARS = {
-  prod: {
-    media: "ELASTIC_INDEX_MEDIA",
-    lists: "ELASTIC_INDEX_LISTS",
-    list_content: "ELASTIC_INDEX_LIST_CONTENT",
-  },
-  dev: {
-    media: "ELASTIC_INDEX_MEDIA_DEV",
-    lists: "ELASTIC_INDEX_LISTS_DEV",
-    list_content: "ELASTIC_INDEX_LIST_CONTENT_DEV",
-  },
+  media: "ELASTIC_INDEX_MEDIA",
+  lists: "ELASTIC_INDEX_LISTS",
+  list_content: "ELASTIC_INDEX_LIST_CONTENT",
 }
 
 const MAX_BODY_SIZE = 512 * 1024
@@ -24,16 +17,16 @@ const parseRoute = path => {
     .replace(/^\//, "")
 
   const parts = normalized.split("/").filter(Boolean)
-  if (parts.length !== 3 || parts[2] !== "_search") {
+  if (parts.length !== 2 || parts[1] !== "_search") {
     return null
   }
 
-  const [env, index] = parts
-  if (!INDEX_ENV_VARS[env]?.[index]) {
+  const [index] = parts
+  if (!Object.hasOwn(INDEX_ENV_VARS, index)) {
     return null
   }
 
-  return { env, indexName: process.env[INDEX_ENV_VARS[env][index]] }
+  return { indexName: process.env[INDEX_ENV_VARS[index]] }
 }
 
 exports.handler = async event => {
@@ -46,9 +39,8 @@ exports.handler = async event => {
     return { statusCode: 400, headers: JSON_HEADERS, body: '{"error":"Invalid path"}' }
   }
 
-  const isDev = route.env === "dev"
-  const host = isDev ? process.env.ELASTIC_HOST_DEV : process.env.ELASTIC_HOST
-  const auth = isDev ? process.env.ELASTIC_AUTH_DEV : process.env.ELASTIC_AUTH
+  const host = process.env.ELASTIC_HOST
+  const auth = process.env.ELASTIC_AUTH
 
   if (!host || !auth || !route.indexName) {
     return { statusCode: 500, headers: JSON_HEADERS, body: '{"error":"Misconfigured"}' }

@@ -98,11 +98,6 @@
     @media screen and (max-width: ($breakpoint-phone-sm - 1px)) {
       display: none;
     }
-
-    i {
-      color: $red;
-      font-style: normal;
-    }
   }
 }
 

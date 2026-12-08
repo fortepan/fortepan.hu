@@ -3,12 +3,10 @@ import throttle from "lodash/throttle"
 import auth from "../../api/auth"
 import siteConfig from "../../data/siteConfig"
 import { trigger, lang } from "../../js/utils"
-import { appState } from "../../js/app"
 
 export default class extends Controller {
   static get targets() {
     return [
-      "logoLabel",
       "notification",
       "profileName",
       "profileEmail",
@@ -25,8 +23,6 @@ export default class extends Controller {
     this.autoHideNavShadowOnScroll()
 
     this.checkIfUserIsSignedIn()
-
-    this.displayDevStatus()
   }
 
   // show a popup
@@ -175,11 +171,5 @@ export default class extends Controller {
       localStorage.setItem("notificationsLastSeen", lastMessageTimestamp.toString())
     }
     this.notificationIconTarget.classList.remove("has-badge")
-  }
-
-  displayDevStatus() {
-    if (appState("is-dev")) {
-      this.logoLabelTarget.innerHTML = `${this.logoLabelTarget.textContent}<i>:dev</i>`
-    }
   }
 }

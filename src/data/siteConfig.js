@@ -6,7 +6,6 @@ module.exports = () => {
     SITE: "https://www.fortepan.hu",
     SITE_DEV: "http://localhost:8888",
     DRUPAL_HOST: process.env.DRUPAL_HOST,
-    DRUPAL_HOST_DEV: process.env.DRUPAL_HOST_DEV,
     PHOTO_SOURCE: "https://fortepan.download/file/fortepan-eu/",
     PHOTO_SOURCE_LARGE: "https://fortepan.download/file/fortepan-eu/download/fortepan_",
     THUMBNAILS_QUERY_LIMIT: 40,

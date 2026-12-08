@@ -30,7 +30,7 @@ module.exports = {
   },
   plugins: [
     // Inline the backend hosts into the bundle; no defaults, so the build fails if one is missing (see .env.example)
-    new EnvironmentPlugin(["DRUPAL_HOST", "DRUPAL_HOST_DEV"]),
+    new EnvironmentPlugin(["DRUPAL_HOST"]),
     new WebpackManifestPlugin({
       publicPath: "js/",
       fileName: path.resolve(__dirname, "src/data", "manifest-js.json"),
