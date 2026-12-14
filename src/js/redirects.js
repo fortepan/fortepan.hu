@@ -30,6 +30,8 @@ if (
     const newKey = transformParams[key] || key
     newParams[newKey] = urlParams[key]
   })
-  const q = new URLSearchParams(newParams).toString()
-  window.location.href = `/photos/?${q}`
+  if (Object.keys(urlParams).some(key => key !== "fbclid")) {
+    const q = new URLSearchParams(newParams).toString()
+    window.location.href = `/photos/?${q}`
+  }
 }
